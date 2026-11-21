@@ -9,6 +9,16 @@ Its a lightweight system telemetry daemon (`beholder`) and read-only visualizer 
 - **`beholder`**: Samples CPU, memory, disk usage, SoC temperature, and TCP reachability into daily append-only logs, then rolls past days into `history.log` and archives/retires expired files.
 - **`brother`**: Read-only HTTP server rendering the dashboard (Live 12h/24h, Retained Raw, Historical) with inline SVGs and light/dark theming ~stolen~ borrowed() from the internet.
 
+## Dashboard
+
+`brother` serves a self-contained HTML page with server-rendered inline SVGs straight from the plain-text logs—no client-side charting library or database required.
+
+![brother Live (Now) 24-hour dashboard showing KPI cards, CPU/memory/temperature SVGs, and disk usage bars](assets/brother-24h.png)
+
+- **Live (Now)**: Latest CPU, memory, temperature, and network status cards, toggleable 12h/24h time-series SVGs, and latest disk usage bars per tracked mount.
+- **Retained Raw**: Per-day CPU, memory, and temperature SVGs with sample and outage counts for retained `raw-*.log` files.
+- **Historical**: Multi-day `min` / `avg` / `max` / `p95` metric trends and network downtime from `history.log`.
+
 ## Log Layout (`--log-dir`)
 
 - `raw-YYYY-MM-DD.log`: `# timestamp cpu_pct mem_pct temp_c net_ok interval_ms`
