@@ -33,6 +33,11 @@ depends = ""
 
 [profile.release]
 strip = true
+# Size optimization options from https://github.com/johnthagen/min-sized-rust
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
 
 [package.metadata.generate-rpm]
 assets = [
