@@ -1,6 +1,6 @@
 [package]
 name = "beholder-brother"
-version = "0.2.1-alpha"
+version = "0.2.2-alpha"
 edition = "2024"
 authors = ["Carlos Ferrabone <152314+broli@users.noreply.github.com>"]
 description = "Lightweight Linux system telemetry daemon and HTML/SVG log viewer"
@@ -33,6 +33,10 @@ depends = ""
 
 [profile.release]
 strip = true
+# Size optimization options from https://github.com/johnthagen/min-sized-rust
+opt-level = "z"
+lto = true
+codegen-units = 1
 
 [package.metadata.generate-rpm]
 assets = [
